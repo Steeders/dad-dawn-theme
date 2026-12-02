@@ -1,0 +1,70 @@
+{%- comment -%}
+  "Sale ends tonight" countdown strip, rendered under the announcement bar.
+  Settings: Theme settings > Sale countdown. Shows only between Starts and Ends
+  (store-server check) and removes itself in the browser the moment Ends passes,
+  so a cached page never shows a zeroed or stale timer.
+{%- endcomment -%}
+{%- liquid
+  assign dsc_show = false
+  if settings.dad_countdown_enabled and settings.dad_countdown_end != blank
+    assign dsc_now = 'now' | date: '%s' | plus: 0
+    assign dsc_end = settings.dad_countdown_end | date: '%s' | plus: 0
+    assign dsc_start = 0
+    if settings.dad_countdown_start != blank
+      assign dsc_start = settings.dad_countdown_start | date: '%s' | plus: 0
+    endif
+    if dsc_end > 0 and dsc_now >= dsc_start and dsc_now < dsc_end
+      assign dsc_show = true
+      assign dsc_left = dsc_end | minus: dsc_now
+      assign dsc_h = dsc_left | divided_by: 3600
+      assign dsc_m = dsc_left | modulo: 3600 | divided_by: 60
+      assign dsc_s = dsc_left | modulo: 60
+    endif
+  endif
+-%}
+{%- if dsc_show -%}
+{%- style -%}
+  .announcement-bar-section .utility-bar{height:auto}
+  .dad-countdown{background:#D90808;color:#fff;min-height:38px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #FFD241}
+  .dad-countdown__inner{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:nowrap;padding:.4rem 1.6rem;color:#fff;text-decoration:none;font-family:var(--font-body-family);font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+  .dad-countdown__inner:hover .dad-countdown__text{text-decoration:underline}
+  .dad-countdown__clock{display:inline-block;min-width:8.2ch;padding:.2rem .7rem;border-radius:.6rem;background:#1B4D2E;color:#FFD241;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:.06em;text-align:center}
+  @media screen and (min-width:750px){.dad-countdown{min-height:42px}.dad-countdown__inner{font-size:1.5rem;gap:.9rem}}
+{%- endstyle -%}
+  <div
+    class="dad-countdown"
+    id="DadSaleCountdown"
+    data-end="{{ dsc_end | times: 1000 }}"
+    data-start="{{ dsc_start | times: 1000 }}"
+  >
+    <a class="dad-countdown__inner" href="{{ settings.dad_countdown_link | default: routes.all_products_collection_url }}">
+      <span class="dad-countdown__text">{{ settings.dad_countdown_text | default: '20% off ends tonight' | escape }}</span>
+      <span class="dad-countdown__clock" role="timer" aria-live="off">
+        {%- if dsc_h < 10 %}0{% endif %}{{ dsc_h }}:{% if dsc_m < 10 %}0{% endif %}{{ dsc_m }}:{% if dsc_s < 10 %}0{% endif %}{{ dsc_s -}}
+      </span>
+    </a>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('DadSaleCountdown');
+      if (!el) return;
+      var end = Number(el.getAttribute('data-end'));
+      var start = Number(el.getAttribute('data-start'));
+      var clock = el.querySelector('.dad-countdown__clock');
+      var timer;
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var now = Date.now();
+        var left = Math.floor((end - now) / 1000);
+        if (!end || left <= 0 || now < start) {
+          clearInterval(timer);
+          el.remove();
+          return;
+        }
+        clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
+      }
+      tick();
+      if (document.getElementById('DadSaleCountdown')) timer = setInterval(tick, 1000);
+    })();
+  </script>
+{%- endif -%}

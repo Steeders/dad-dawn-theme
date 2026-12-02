@@ -1525,6 +1525,44 @@
     ]
   },
   {
+    "name": "Sale countdown",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A red strip under the announcement bar with a live countdown. It shows only between Starts and Ends and removes itself in the browser the moment Ends passes. Times are Mountain, written like 2026-12-03 00:00 -0700. Match Ends to the automatic discount's end."
+      },
+      {
+        "type": "checkbox",
+        "id": "dad_countdown_enabled",
+        "label": "Show sale countdown",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "dad_countdown_text",
+        "label": "Text",
+        "default": "20% off ends tonight"
+      },
+      {
+        "type": "text",
+        "id": "dad_countdown_start",
+        "label": "Starts",
+        "default": "2026-12-02 00:00 -0700"
+      },
+      {
+        "type": "text",
+        "id": "dad_countdown_end",
+        "label": "Ends",
+        "default": "2026-12-03 00:00 -0700"
+      },
+      {
+        "type": "url",
+        "id": "dad_countdown_link",
+        "label": "Link"
+      }
+    ]
+  },
+  {
     "name": "Sale markdown (automatic discount)",
     "settings": [
       {
