@@ -38,7 +38,7 @@
     data-start="{{ dsc_start | times: 1000 }}"
   >
     <a class="dad-countdown__inner" href="{{ settings.dad_countdown_link | default: routes.all_products_collection_url }}">
-      <span class="dad-countdown__text">{{ settings.dad_countdown_text | default: '20% off ends tonight' | escape }}</span>
+      <span class="dad-countdown__text">{{ settings.dad_countdown_text | default: '20% off ends at midnight PT' | escape }}</span>
       <span class="dad-countdown__clock" role="timer" aria-live="off">
         {%- if dsc_h < 10 %}0{% endif %}{{ dsc_h }}:{% if dsc_m < 10 %}0{% endif %}{{ dsc_m }}:{% if dsc_s < 10 %}0{% endif %}{{ dsc_s -}}
       </span>
