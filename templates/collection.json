@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -7,8 +16,8 @@
         "show_collection_image": false,
         "color_scheme": "scheme-1",
         "show_callout": true,
-        "callout_eyebrow": "Black Friday Sale",
-        "callout_text": "20% off sitewide. No code needed.",
+        "callout_eyebrow": "Holiday Sale",
+        "callout_text": "15% off sitewide. No code needed.",
         "callout_link": "",
         "callout_bg": "#EC1B2A",
         "callout_color": "#FFFFFF"
