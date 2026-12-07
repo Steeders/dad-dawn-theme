@@ -32,7 +32,7 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Free Shipping on orders over $60",
+            "text": "Free Shipping on orders over $75",
             "link": ""
           }
         }

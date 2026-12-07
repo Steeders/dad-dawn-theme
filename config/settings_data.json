@@ -133,7 +133,7 @@
     "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
-    "free_shipping_threshold": 60,
+    "free_shipping_threshold": 75,
     "free_gift_threshold": 100,
     "free_gift_variant_id": "68240376201448",
     "free_gift_label": "FREE activity book",
