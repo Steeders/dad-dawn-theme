@@ -134,10 +134,10 @@
     "show_vendor": false,
     "show_cart_note": false,
     "free_shipping_threshold": 75,
-    "dad_md_2_end": "2026-12-09 02:00 -0700",
-    "free_gift_threshold": 60,
+    "dad_md_2_end": "2026-12-17 01:00 -0700",
+    "free_gift_threshold": 100,
     "free_gift_variant_id": "68240376201448",
-    "free_gift_label": "FREE Art and Activity Book",
+    "free_gift_label": "FREE activity book",
     "doorbuster_bar_total": 125,
     "doorbuster_dates": "2026-11-27,2026-11-28,2026-11-29,2026-11-30",
     "cart_drawer_collection": "",
@@ -270,10 +270,7 @@
           "shadow": "#000000"
         }
       }
-    },
-    "free_gift_2_threshold": 100,
-    "free_gift_2_variant_id": "68604457844968",
-    "free_gift_2_label": "FREE Swishies"
+    }
   },
   "presets": {
     "Default": {
