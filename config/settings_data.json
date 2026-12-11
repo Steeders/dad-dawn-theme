@@ -212,6 +212,13 @@
         "type": "shopify://apps/alia/blocks/customer-app-frame/51f1d398-3e41-44da-b81e-defd5804b292",
         "disabled": false,
         "settings": {}
+      },
+      "2249953426343794918": {
+        "type": "shopify://apps/dot-extras/blocks/dot-extras-embed/01a26281-8775-703b-a2bb-772722732127",
+        "disabled": false,
+        "settings": {
+          "enabled": true
+        }
       }
     },
     "color_schemes": {
