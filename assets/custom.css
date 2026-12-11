@@ -1286,7 +1286,7 @@ a:hover {
 
 /* ── PDP: quantity + Add to Cart on one row ──────────────────────────
    The quantity_selector and buy_buttons blocks are wrapped together in a
-   .dad-buybar flex row (see the guarded seam in main-product.liquid).
+   .dad-buybar row (see the guarded seam in main-product.liquid).
    We deliberately do NOT flex .product__info-container itself — that kills
    normal margin-collapsing and throws spacing off for every block in the
    column (title, price, etc.). Scoping the flex to just these two leaves
@@ -1296,43 +1296,45 @@ a:hover {
    Desktop/tablet only; on mobile .dad-buybar is a plain block and the two
    blocks stack as in stock Dawn. */
 @media (min-width: 750px) {
+  /* Grid, not flex: Shop Promise (<delivery-promise-wc>, injected by Shopify
+     inside the product form, after the buttons) would otherwise stretch the
+     button column and drop the quantity pill to the bottom. The wrappers
+     between the bar and the form are display:contents so the buttons and the
+     promise become grid items: row 1 = quantity + Add to cart, then the
+     promise and any error message span the full width below. */
   .dad-buybar {
-    display: flex;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--s-4);
+    align-items: end;
   }
-  /* left: quantity pill hugs its content */
-  .dad-buybar > .product-form__quantity {
-    flex: 0 0 auto;
-    margin: 0;
-  }
-  /* right: buy-buttons block fills the remaining width */
-  .dad-buybar > :not(.product-form__quantity) {
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0;
-  }
+  .dad-buybar > :not(.product-form__quantity),
   .dad-buybar product-form,
-  .dad-buybar .product-form__buttons {
-    display: block;
-    width: 100%;
+  .dad-buybar product-form > form {
+    display: contents;
   }
-  /* section-main-product.css sets `.product__info-container .product-form
-     { margin: 2.5rem 0 }` (specificity 0,2,0), adding 25px above+below the
-     form that would push the button out of line. Override with one extra
-     class of specificity — no !important needed. */
-  .product__info-container .dad-buybar .product-form {
+  .dad-buybar > .product-form__quantity {
+    grid-column: 1;
+    grid-row: 1;
     margin: 0;
   }
-  /* the submit button carries its own 10px bottom margin which, with its
-     margin-less ancestors, collapses out and lifts the button above the
-     pill — zero it inside the bar so the two pills line up exactly */
+  .dad-buybar .product-form__buttons {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .dad-buybar delivery-promise-wc,
+  .dad-buybar .product-form__error-message-wrapper {
+    grid-column: 1 / -1;
+  }
+  .dad-buybar delivery-promise-wc {
+    margin-top: var(--s-4);
+  }
+  /* the submit button carries its own 10px bottom margin; zero it inside
+     the bar so the button lines up with the quantity pill */
   .product__info-container .dad-buybar .product-form__submit {
     margin-bottom: 0;
   }
-  /* drop the empty pickup-availability / script remnants that sit after
-     the form inside the buy_buttons block — otherwise they add trailing
-     height that would push the button up out of line with the pill */
+  /* empty pickup-availability / script remnants after the form */
   .dad-buybar product-form ~ * {
     display: none;
   }
