@@ -120,7 +120,13 @@
 
       <div class="dad-hero__meta">
       {%- if section.settings.lede != blank -%}
-        <p class="dad-hero__lede">{{ section.settings.lede }}</p>
+        <p class="dad-hero__lede">
+          {%- if section.settings.lede contains 'Christmas delivery' -%}
+            {%- render 'dad-xmas-cutoff', mode: 'text' -%}
+          {%- else -%}
+            {{ section.settings.lede }}
+          {%- endif -%}
+        </p>
       {%- endif -%}
 
       {%- if section.settings.btn1_label != blank or section.settings.btn2_label != blank -%}

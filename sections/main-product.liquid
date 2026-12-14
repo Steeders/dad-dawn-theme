@@ -700,6 +700,7 @@
               </div>
               {%- assign dad_buybar_open = false -%}
             {%- endif -%}
+            {%- if block.type == 'buy_buttons' -%}{%- render 'dad-xmas-cutoff', mode: 'note' -%}{%- endif -%}
           {%- endfor -%}
           {%- if dad_buybar_open -%}</div>{%- endif -%}
           {% # theme-check-enable UnclosedHTMLElement %}
