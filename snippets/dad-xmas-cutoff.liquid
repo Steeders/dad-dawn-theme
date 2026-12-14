@@ -51,11 +51,11 @@
 
   <{% if xc_mode == 'text' %}span{% else %}div{% endif %} class="dad-xc dad-xc--{{ xc_mode }}" data-phase="{{ xc_phase }}" data-cutoff="{{ xc_cutoff | times: 1000 }}" data-hide="{{ xc_hide | times: 1000 }}">
     {%- if xc_mode == 'text' -%}
-      <span data-xc-phase="before">Today is the last day for guaranteed Christmas delivery. Order by 11:59 pm PT tonight.</span>
+      <span data-xc-phase="before">Today is the last day for Christmas delivery. Order by 11:59 pm PT tonight.</span>
       <span data-xc-phase="after">Heads up: orders placed now may arrive after Christmas.</span>
     {%- elsif xc_mode == 'bar' -%}
       <a class="dad-xc__row" data-xc-phase="before" href="{{ routes.all_products_collection_url }}">
-        <span class="dad-xc__long">Last day for guaranteed Christmas delivery</span><span class="dad-xc__short">Christmas delivery cutoff</span>
+        <span class="dad-xc__long">Last day for Christmas delivery</span><span class="dad-xc__short">Last day for Christmas delivery</span>
         <span class="dad-xc__clock" role="timer" aria-live="off" data-xc-clock>
           {%- if xc_phase == 'before' -%}
             {%- if xc_h < 10 %}0{% endif %}{{ xc_h }}:{% if xc_m < 10 %}0{% endif %}{{ xc_m }}:{% if xc_s < 10 %}0{% endif %}{{ xc_s -}}
@@ -68,7 +68,7 @@
     {%- else -%}
       <div class="dad-xc__row" data-xc-phase="before">
         <span class="dad-xc__icon" aria-hidden="true">🎄</span>
-        <span><strong>Today is the last day for guaranteed Christmas delivery.</strong>Order by 11:59 pm PT tonight to get it under the tree.</span>
+        <span><strong>Today is the last day for Christmas delivery.</strong>Order by 11:59 pm PT tonight to get it under the tree.</span>
       </div>
       <div class="dad-xc__row" data-xc-phase="after">
         <span class="dad-xc__icon" aria-hidden="true">📦</span>
