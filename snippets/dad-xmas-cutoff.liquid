@@ -1,27 +1,17 @@
 {%- comment -%}
   Christmas shipping cutoff, Dec 2026.
-  Before the cutoff: "last day" message (bar gets a live countdown).
-  After the cutoff until hide_after: "may not arrive by Christmas" message.
-  After hide_after: nothing.
-  Both phases are in the markup; Liquid picks the first one and the browser
-  re-checks on load and every second, so a cached page never shows the wrong phase.
+  The Dec 14 cutoff has passed: shows only the "may not arrive by Christmas" notice
+  until hide_after, then nothing. The browser re-checks so cached pages hide too.
   Usage: render 'dad-xmas-cutoff', mode: 'bar' | 'note' | 'text' (inline sentence, used by the homepage hero lede)
 {%- endcomment -%}
 {%- liquid
-  assign xc_cutoff = 1797321600
   assign xc_hide = 1798272000
   assign xc_now = 'now' | date: '%s' | plus: 0
   assign xc_mode = mode | default: 'note'
   if xc_now >= xc_hide
     assign xc_phase = 'off'
-  elsif xc_now >= xc_cutoff
-    assign xc_phase = 'after'
   else
-    assign xc_phase = 'before'
-    assign xc_left = xc_cutoff | minus: xc_now
-    assign xc_h = xc_left | divided_by: 3600
-    assign xc_m = xc_left | modulo: 3600 | divided_by: 60
-    assign xc_s = xc_left | modulo: 60
+    assign xc_phase = 'after'
   endif
 -%}
 {%- if xc_phase != 'off' -%}
@@ -30,46 +20,28 @@
     {%- style -%}
       .announcement-bar-section .utility-bar{height:auto}
       .dad-xc [data-xc-phase]{display:none}
-      .dad-xc[data-phase="before"] [data-xc-phase="before"],
       .dad-xc[data-phase="after"] [data-xc-phase="after"]{display:flex}
       .dad-xc[data-phase="off"]{display:none}
-      .dad-xc--text[data-phase="before"] [data-xc-phase="before"],.dad-xc--text[data-phase="after"] [data-xc-phase="after"]{display:inline}
+      .dad-xc--text[data-phase="after"] [data-xc-phase="after"]{display:inline}
       .dad-xc--bar .dad-xc__row{font-family:var(--font-body);align-items:center;justify-content:center;gap:.6rem;padding:.4rem 1.6rem;min-height:38px;font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:.02em;text-align:center;text-decoration:none}
-      .dad-xc--bar [data-xc-phase="before"]{background:#D90808;color:#fff;border-bottom:2px solid #FFD241;text-transform:uppercase;flex-wrap:wrap}
       .dad-xc--bar [data-xc-phase="after"]{background:#FFF6DC;color:#1B4D2E;border-bottom:1px solid #F0DFA8;font-weight:600}
-      .dad-xc__clock{display:inline-block;min-width:8.2ch;padding:.2rem .7rem;border-radius:.6rem;background:#1B4D2E;color:#FFD241;font-variant-numeric:tabular-nums;letter-spacing:.06em;text-align:center}
       .dad-xc--note{margin:1.2rem 0 0}
       .dad-xc--note .dad-xc__row{font-family:var(--font-body);gap:1rem;align-items:flex-start;padding:1.1rem 1.4rem;border-radius:1.2rem;font-size:1.4rem;line-height:1.4}
-      .dad-xc--note [data-xc-phase="before"]{background:#FDECEC;color:#8A0606;border:1.5px solid #F4B3B3}
       .dad-xc--note [data-xc-phase="after"]{background:#FFF6DC;color:#5A4500;border:1.5px solid #F0DFA8}
       .dad-xc--note strong{display:block;font-weight:700;color:inherit}
       .dad-xc__icon{flex:0 0 auto;font-size:1.8rem;line-height:1.2}
-.dad-xc__long{display:none}
-      @media screen and (min-width:750px){.dad-xc__long{display:inline}.dad-xc__short{display:none}.dad-xc--bar .dad-xc__row{min-height:42px;font-size:1.5rem;gap:.9rem}}
+      @media screen and (min-width:750px){.dad-xc--bar .dad-xc__row{min-height:42px;font-size:1.5rem;gap:.9rem}}
     {%- endstyle -%}
   {%- endunless -%}
 
-  <{% if xc_mode == 'text' %}span{% else %}div{% endif %} class="dad-xc dad-xc--{{ xc_mode }}" data-phase="{{ xc_phase }}" data-cutoff="{{ xc_cutoff | times: 1000 }}" data-hide="{{ xc_hide | times: 1000 }}">
+  <{% if xc_mode == 'text' %}span{% else %}div{% endif %} class="dad-xc dad-xc--{{ xc_mode }}" data-phase="{{ xc_phase }}" data-hide="{{ xc_hide | times: 1000 }}">
     {%- if xc_mode == 'text' -%}
-      <span data-xc-phase="before">Today is the last day for Christmas delivery. Order by 11:59 pm PT tonight.</span>
       <span data-xc-phase="after">Heads up: orders placed now may arrive after Christmas.</span>
     {%- elsif xc_mode == 'bar' -%}
-      <a class="dad-xc__row" data-xc-phase="before" href="{{ routes.all_products_collection_url }}">
-        <span class="dad-xc__long">Last day for Christmas delivery</span><span class="dad-xc__short">Last day for Christmas delivery</span>
-        <span class="dad-xc__clock" role="timer" aria-live="off" data-xc-clock>
-          {%- if xc_phase == 'before' -%}
-            {%- if xc_h < 10 %}0{% endif %}{{ xc_h }}:{% if xc_m < 10 %}0{% endif %}{{ xc_m }}:{% if xc_s < 10 %}0{% endif %}{{ xc_s -}}
-          {%- endif -%}
-        </span>
-      </a>
       <div class="dad-xc__row" data-xc-phase="after">
         Heads up: orders placed now may not arrive by Christmas.
       </div>
     {%- else -%}
-      <div class="dad-xc__row" data-xc-phase="before">
-        <span class="dad-xc__icon" aria-hidden="true">🎄</span>
-        <span><strong>Today is the last day for Christmas delivery.</strong>Order by 11:59 pm PT tonight to get it under the tree.</span>
-      </div>
       <div class="dad-xc__row" data-xc-phase="after">
         <span class="dad-xc__icon" aria-hidden="true">📦</span>
         <span><strong>Heads up: we can't guarantee Christmas delivery anymore.</strong>Orders placed now may arrive after December 25.</span>
@@ -83,19 +55,12 @@
       (function () {
         if (window.__dadXc) return;
         window.__dadXc = true;
-        function pad(n) { return n < 10 ? '0' + n : String(n); }
         function tick() {
           var now = Date.now();
           document.querySelectorAll('.dad-xc').forEach(function (el) {
-            var cutoff = Number(el.getAttribute('data-cutoff'));
             var hide = Number(el.getAttribute('data-hide'));
-            var phase = now >= hide ? 'off' : now >= cutoff ? 'after' : 'before';
+            var phase = now >= hide ? 'off' : 'after';
             if (el.getAttribute('data-phase') !== phase) el.setAttribute('data-phase', phase);
-            var clock = el.querySelector('[data-xc-clock]');
-            if (clock && phase === 'before') {
-              var left = Math.floor((cutoff - now) / 1000);
-              clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
-            }
           });
         }
         tick();
