@@ -2,6 +2,7 @@
   Christmas shipping cutoff, Dec 2026.
   The Dec 14 cutoff has passed: shows only the "may not arrive by Christmas" notice
   until hide_after, then nothing. The browser re-checks so cached pages hide too.
+  Also hides Shopify's Shop Promise box ("Expected before Christmas") until hide_after.
   Usage: render 'dad-xmas-cutoff', mode: 'bar' | 'note' | 'text' (inline sentence, used by the homepage hero lede)
 {%- endcomment -%}
 {%- liquid
@@ -19,6 +20,7 @@
     {%- assign dad_xc_css_done = true -%}
     {%- style -%}
       .announcement-bar-section .utility-bar{height:auto}
+      delivery-promise-wc{display:none!important}
       .dad-xc [data-xc-phase]{display:none}
       .dad-xc[data-phase="after"] [data-xc-phase="after"]{display:flex}
       .dad-xc[data-phase="off"]{display:none}
