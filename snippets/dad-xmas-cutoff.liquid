@@ -1,73 +1,8 @@
 {%- comment -%}
-  Christmas shipping cutoff, Dec 2026.
-  The Dec 14 cutoff has passed: shows only the "may not arrive by Christmas" notice
-  until hide_after, then nothing. The browser re-checks so cached pages hide too.
-  Also hides Shopify's Shop Promise box ("Expected before Christmas") until hide_after.
-  Usage: render 'dad-xmas-cutoff', mode: 'bar' | 'note' | 'text' (inline sentence, used by the homepage hero lede)
+  Christmas 2026: hides Shopify's Shop Promise box ("Expected before Christmas") until Dec 26.
+  The customer-facing Christmas notices were removed Dec 15. Rendered once, in the announcement bar.
 {%- endcomment -%}
-{%- liquid
-  assign xc_hide = 1798272000
-  assign xc_now = 'now' | date: '%s' | plus: 0
-  assign xc_mode = mode | default: 'note'
-  if xc_now >= xc_hide
-    assign xc_phase = 'off'
-  else
-    assign xc_phase = 'after'
-  endif
--%}
-{%- if xc_phase != 'off' -%}
-  {%- unless dad_xc_css_done -%}
-    {%- assign dad_xc_css_done = true -%}
-    {%- style -%}
-      .announcement-bar-section .utility-bar{height:auto}
-      delivery-promise-wc{display:none!important}
-      .dad-xc [data-xc-phase]{display:none}
-      .dad-xc[data-phase="after"] [data-xc-phase="after"]{display:flex}
-      .dad-xc[data-phase="off"]{display:none}
-      .dad-xc--text[data-phase="after"] [data-xc-phase="after"]{display:inline}
-      .dad-xc--bar .dad-xc__row{font-family:var(--font-body);align-items:center;justify-content:center;gap:.6rem;padding:.4rem 1.6rem;min-height:38px;font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:.02em;text-align:center;text-decoration:none}
-      .dad-xc--bar [data-xc-phase="after"]{background:#FFF6DC;color:#1B4D2E;border-bottom:1px solid #F0DFA8;font-weight:600}
-      .dad-xc--note{margin:1.2rem 0 0}
-      .dad-xc--note .dad-xc__row{font-family:var(--font-body);gap:1rem;align-items:flex-start;padding:1.1rem 1.4rem;border-radius:1.2rem;font-size:1.4rem;line-height:1.4}
-      .dad-xc--note [data-xc-phase="after"]{background:#FFF6DC;color:#5A4500;border:1.5px solid #F0DFA8}
-      .dad-xc--note strong{display:block;font-weight:700;color:inherit}
-      .dad-xc__icon{flex:0 0 auto;font-size:1.8rem;line-height:1.2}
-      @media screen and (min-width:750px){.dad-xc--bar .dad-xc__row{min-height:42px;font-size:1.5rem;gap:.9rem}}
-    {%- endstyle -%}
-  {%- endunless -%}
-
-  <{% if xc_mode == 'text' %}span{% else %}div{% endif %} class="dad-xc dad-xc--{{ xc_mode }}" data-phase="{{ xc_phase }}" data-hide="{{ xc_hide | times: 1000 }}">
-    {%- if xc_mode == 'text' -%}
-      <span data-xc-phase="after">Heads up: orders placed now may arrive after Christmas.</span>
-    {%- elsif xc_mode == 'bar' -%}
-      <div class="dad-xc__row" data-xc-phase="after">
-        Heads up: orders placed now may not arrive by Christmas.
-      </div>
-    {%- else -%}
-      <div class="dad-xc__row" data-xc-phase="after">
-        <span class="dad-xc__icon" aria-hidden="true">📦</span>
-        <span><strong>Heads up: we can't guarantee Christmas delivery anymore.</strong>Orders placed now may arrive after December 25.</span>
-      </div>
-    {%- endif -%}
-  </{% if xc_mode == 'text' %}span{% else %}div{% endif %}>
-
-  {%- unless dad_xc_js_done -%}
-    {%- assign dad_xc_js_done = true -%}
-    <script>
-      (function () {
-        if (window.__dadXc) return;
-        window.__dadXc = true;
-        function tick() {
-          var now = Date.now();
-          document.querySelectorAll('.dad-xc').forEach(function (el) {
-            var hide = Number(el.getAttribute('data-hide'));
-            var phase = now >= hide ? 'off' : 'after';
-            if (el.getAttribute('data-phase') !== phase) el.setAttribute('data-phase', phase);
-          });
-        }
-        tick();
-        setInterval(tick, 1000);
-      })();
-    </script>
-  {%- endunless -%}
+{%- assign xc_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if xc_now < 1798272000 -%}
+  <style>delivery-promise-wc{display:none!important}</style>
 {%- endif -%}

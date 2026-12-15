@@ -121,11 +121,7 @@
       <div class="dad-hero__meta">
       {%- if section.settings.lede != blank -%}
         <p class="dad-hero__lede">
-          {%- if section.settings.lede contains 'Christmas delivery' -%}
-            {%- render 'dad-xmas-cutoff', mode: 'text' -%}
-          {%- else -%}
-            {{ section.settings.lede }}
-          {%- endif -%}
+          {{ section.settings.lede }}
         </p>
       {%- endif -%}
 
