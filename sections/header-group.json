@@ -19,7 +19,7 @@
           "settings": {
             "text": "Free Art and Activity Book on orders over $60. Free Swishies over $100.",
             "link": "shopify://collections/all",
-            "gifts_only": true
+            "gift_show": "both"
           }
         },
         "announcement_ML8GYN": {
@@ -36,10 +36,28 @@
             "text": "Free Shipping on orders over $75",
             "link": ""
           }
+        },
+        "announcement_giftbook": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Art and Activity Book on orders over $60.",
+            "link": "shopify://collections/all",
+            "gift_show": "first"
+          }
+        },
+        "announcement_giftswish": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Swishies on orders over $100.",
+            "link": "shopify://collections/all",
+            "gift_show": "second"
+          }
         }
       },
       "block_order": [
         "announcement_t6UiGF",
+        "announcement_giftbook",
+        "announcement_giftswish",
         "announcement_ML8GYN",
         "announcement-bar-0"
       ],

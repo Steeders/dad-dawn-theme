@@ -1443,9 +1443,16 @@
       },
       {
         "type": "checkbox",
-        "id": "free_gifts_on",
-        "label": "Free gifts are on",
-        "info": "One switch for the whole site: the cart gifts, the cart rewards bar, and any announcement or collection callout marked 'Only show while free gifts are on'. The welcome emails and texts are switched separately.",
+        "id": "free_gift_on",
+        "label": "First free gift is on (Art and Activity Book)",
+        "info": "Controls the site: the cart gift, the cart rewards bar and the gift announcements. The welcome emails and texts are switched separately.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "free_gift_2_on",
+        "label": "Second free gift is on (Swishies)",
+        "info": "Controls the site: the cart gift, the cart rewards bar and the gift announcements. The welcome emails and texts are switched separately.",
         "default": true
       },
       {
@@ -1472,7 +1479,7 @@
         "type": "number",
         "id": "free_gift_2_threshold",
         "label": "Second free gift threshold",
-        "info": "Optional third tier. Order total that unlocks a second free gift. Must be HIGHER than the first gift threshold and match its own automatic Buy X Get Y discount. Leave at 0 to keep the rewards bar at two tiers.",
+        "info": "Optional third tier. Order total that unlocks a second free gift. Leave at 0 to keep the rewards bar at two tiers.",
         "default": 0
       },
       {

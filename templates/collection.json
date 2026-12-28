@@ -21,7 +21,9 @@
         "callout_link": "",
         "callout_bg": "#EC1B2A",
         "callout_color": "#FFFFFF",
-        "callout_gifts_only": true
+        "callout_gifts_only": true,
+        "callout_text_gift1": "Free Art and Activity Book over $60.",
+        "callout_text_gift2": "Free Swishies over $100."
       }
     },
     "product-grid": {

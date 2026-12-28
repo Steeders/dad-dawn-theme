@@ -10,12 +10,21 @@
     assign language_country_selector = true
   endif
   comment
-    Blocks marked gifts_only are skipped while theme settings > Cart > "Free gifts are on" is off.
+    A block can be tied to the free-gift checkboxes in Theme settings > Cart (gift_show).
   endcomment
+  assign dad_gift_state = 'none'
+  if settings.free_gift_on and settings.free_gift_2_on
+    assign dad_gift_state = 'both'
+  elsif settings.free_gift_on
+    assign dad_gift_state = 'first'
+  elsif settings.free_gift_2_on
+    assign dad_gift_state = 'second'
+  endif
   assign dad_visible = 0
   assign dad_first = nil
   for block in section.blocks
-    if block.settings.gifts_only and settings.free_gifts_on == false
+    assign dad_show = block.settings.gift_show | default: 'always'
+    if dad_show != 'always' and dad_show != dad_gift_state
       continue
     endif
     assign dad_visible = dad_visible | plus: 1
@@ -117,7 +126,8 @@
           >
             {%- assign dad_slide = 0 -%}
             {%- for block in section.blocks -%}
-              {%- if block.settings.gifts_only and settings.free_gifts_on == false -%}{%- continue -%}{%- endif -%}
+              {%- assign dad_show = block.settings.gift_show | default: 'always' -%}
+              {%- if dad_show != 'always' and dad_show != dad_gift_state -%}{%- continue -%}{%- endif -%}
               {%- assign dad_slide = dad_slide | plus: 1 -%}
               <div
                 class="slideshow__slide slider__slide grid__item grid--1-col"
@@ -307,10 +317,16 @@
           "label": "t:sections.announcement-bar.blocks.announcement.settings.link.label"
         },
         {
-          "type": "checkbox",
-          "id": "gifts_only",
-          "label": "Only show while free gifts are on",
-          "default": false
+          "type": "select",
+          "id": "gift_show",
+          "label": "When to show",
+          "options": [
+            { "value": "always", "label": "Always" },
+            { "value": "both", "label": "Both free gifts are on" },
+            { "value": "first", "label": "Only the first gift is on" },
+            { "value": "second", "label": "Only the second gift is on" }
+          ],
+          "default": "always"
         }
       ]
     }

@@ -8,11 +8,18 @@
 
 {%- liquid
   assign show_callout = false
+  assign callout_text = section.settings.callout_text
   if section.settings.show_callout and section.settings.callout_text != blank
     assign show_callout = true
   endif
-  if section.settings.callout_gifts_only and settings.free_gifts_on == false
-    assign show_callout = false
+  if section.settings.callout_gifts_only
+    if settings.free_gift_on == false and settings.free_gift_2_on == false
+      assign show_callout = false
+    elsif settings.free_gift_2_on == false
+      assign callout_text = section.settings.callout_text_gift1 | default: callout_text
+    elsif settings.free_gift_on == false
+      assign callout_text = section.settings.callout_text_gift2 | default: callout_text
+    endif
   endif
 -%}
 
@@ -38,7 +45,7 @@
         {%- if section.settings.callout_eyebrow != blank -%}
           <span class="dad-collection-callout__eyebrow">{{ section.settings.callout_eyebrow }}</span>
         {%- endif -%}
-        <span class="dad-collection-callout__text">{{ section.settings.callout_text }}</span>
+        <span class="dad-collection-callout__text">{{ callout_text }}</span>
       {%- if section.settings.callout_link != blank -%}</a>{%- else -%}</div>{%- endif -%}
     {%- endif -%}
     {%- render 'dad-doorbuster', mode: 'collection' -%}
@@ -130,7 +137,9 @@
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Callout" },
     { "type": "checkbox", "id": "show_callout", "default": false, "label": "Show callout" },
-    { "type": "checkbox", "id": "callout_gifts_only", "default": false, "label": "Only show while free gifts are on" },
+    { "type": "checkbox", "id": "callout_gifts_only", "default": false, "label": "Tie to the free gifts", "info": "Hides the callout while both free gifts are off." },
+    { "type": "text", "id": "callout_text_gift1", "label": "Message when only the first gift is on" },
+    { "type": "text", "id": "callout_text_gift2", "label": "Message when only the second gift is on" },
     { "type": "text", "id": "callout_eyebrow", "label": "Eyebrow", "default": "Black Friday Sale" },
     { "type": "text", "id": "callout_text", "label": "Message", "default": "20% off sitewide. No code needed." },
     { "type": "url", "id": "callout_link", "label": "Link" },

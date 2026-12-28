@@ -23,7 +23,7 @@
   a gift can never unlock itself or the next tier.
 
   Tiers are sorted by threshold, lowest first. Two tiers at the same threshold
-  show as one node. Theme settings > Cart > "Free gifts are on" hides both gifts.
+  show as one node. Each gift has its own on/off checkbox in Theme settings > Cart.
 
   Node spacing is EVEN, not proportional to value: tier k of n sits at
   k/n of the track. The fill interpolates within the current segment. Real
@@ -41,8 +41,10 @@
   assign dad_gift1_amt = settings.free_gift_threshold | default: 0 | times: 100
   assign dad_gift2_amt = settings.free_gift_2_threshold | default: 0 | times: 100
   assign dad_gift1_label = settings.free_gift_label | default: 'free gift'
-  if settings.free_gifts_on == false
+  if settings.free_gift_on == false
     assign dad_gift1_amt = 0
+  endif
+  if settings.free_gift_2_on == false
     assign dad_gift2_amt = 0
   endif
   capture dad_db

@@ -28,7 +28,6 @@
     : [{ prop: '_dad_free_gift', variantId: cfg.variantId, thresholdCents: cfg.thresholdCents }];
 
   const TIERS = rawTiers.filter((t) => t && t.variantId && t.thresholdCents > 0);
-  if (!TIERS.length && !cfg.off) return;
 
   const GIFT_PREFIX = '_dad_free_gift';
   const SECTIONS = ['cart-drawer', 'cart-icon-bubble'];
@@ -79,11 +78,11 @@
     const giftTotal = cart.items.reduce((s, i) => (isGiftLine(i) ? s + i.final_line_price : s), 0);
     const subtotal = cart.total_price - giftTotal;
 
-    // Gifts switched off in theme settings: remove any gift line still in the cart.
-    if (cfg.off) {
-      const left = cart.items.find(isGiftLine);
-      return left ? post('/cart/change.js', { id: left.key, quantity: 0 }) : false;
-    }
+    // A gift switched off in theme settings: remove its line if it is still in the cart.
+    // The door-buster claim line belongs to dad-doorbuster.js.
+    const active = TIERS.map((t) => t.prop).concat('_dad_free_gift_db');
+    const off = cart.items.find((i) => isGiftLine(i) && !active.some((p) => i.properties[p]));
+    if (off) return post('/cart/change.js', { id: off.key, quantity: 0 });
 
     for (const tier of TIERS) {
       const lines = linesFor(cart, tier.prop);
