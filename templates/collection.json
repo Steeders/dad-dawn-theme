@@ -20,7 +20,8 @@
         "callout_text": "Free Art and Activity Book over $60. Free Swishies over $100.",
         "callout_link": "",
         "callout_bg": "#EC1B2A",
-        "callout_color": "#FFFFFF"
+        "callout_color": "#FFFFFF",
+        "callout_gifts_only": true
       }
     },
     "product-grid": {

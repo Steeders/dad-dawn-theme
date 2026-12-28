@@ -1,5 +1,5 @@
 {%- comment -%}
-  Do-A-Dot tiered rewards progress bar (candy-cane design, Nov 2026:
+  Do-A-Dot tiered rewards progress bar (candy-cane design, Nov 2026, solid fill since the holidays:
   https://claude.ai/artifact/2WYY75ioRQMKw2FtFaPTTE, artboard Rewards) — rendered at the top of the cart
   drawer and cart page. Both re-render via the Section Rendering API on
   cart changes, so the bar stays current without extra JS.
@@ -22,9 +22,8 @@
   Dawn's cart templates). Those lines are excluded from the progress math so
   a gift can never unlock itself or the next tier.
 
-  Thresholds must ASCEND. A tier whose threshold is not greater than the
-  previous kept tier's is ignored rather than reordered, so a mis-typed
-  setting degrades to fewer nodes instead of a scrambled bar.
+  Tiers are sorted by threshold, lowest first. Two tiers at the same threshold
+  show as one node. Theme settings > Cart > "Free gifts are on" hides both gifts.
 
   Node spacing is EVEN, not proportional to value: tier k of n sits at
   k/n of the track. The fill interpolates within the current segment. Real
@@ -42,6 +41,10 @@
   assign dad_gift1_amt = settings.free_gift_threshold | default: 0 | times: 100
   assign dad_gift2_amt = settings.free_gift_2_threshold | default: 0 | times: 100
   assign dad_gift1_label = settings.free_gift_label | default: 'free gift'
+  if settings.free_gifts_on == false
+    assign dad_gift1_amt = 0
+    assign dad_gift2_amt = 0
+  endif
   capture dad_db
     render 'dad-doorbuster'
   endcapture
@@ -61,20 +64,37 @@
   assign dad_gift1_label = dad_gift1_label | replace: '~', '' | replace: '|', ''
   assign dad_gift2_label = dad_gift2_label | replace: '~', '' | replace: '|', ''
 
+  comment
+    Lay the tiers out lowest threshold first, whichever order the settings are in
+    (since Dec 2026 the first gift, $60, sits below free shipping, $75).
+  endcomment
   assign dad_tier_str = ''
   assign dad_prev_amt = 0
-  if dad_ship_amt > dad_prev_amt
-    assign dad_tier_str = dad_tier_str | append: dad_ship_amt | append: '~Free shipping~ship|'
-    assign dad_prev_amt = dad_ship_amt
-  endif
-  if dad_gift1_amt > dad_prev_amt
-    assign dad_tier_str = dad_tier_str | append: dad_gift1_amt | append: '~' | append: dad_gift1_label | append: '~gift|'
-    assign dad_prev_amt = dad_gift1_amt
-  endif
-  if dad_gift2_amt > dad_prev_amt
-    assign dad_tier_str = dad_tier_str | append: dad_gift2_amt | append: '~' | append: dad_gift2_label | append: '~gift|'
-    assign dad_prev_amt = dad_gift2_amt
-  endif
+  for i in (1..3)
+    assign dad_pick = ''
+    assign dad_pick_amt = 0
+    if dad_ship_amt > dad_prev_amt
+      assign dad_pick_amt = dad_ship_amt
+      assign dad_pick = dad_ship_amt | append: '~Free shipping~ship~0|'
+    endif
+    if dad_gift1_amt > dad_prev_amt
+      if dad_pick_amt == 0 or dad_gift1_amt < dad_pick_amt
+        assign dad_pick_amt = dad_gift1_amt
+        assign dad_pick = dad_gift1_amt | append: '~' | append: dad_gift1_label | append: '~gift~1|'
+      endif
+    endif
+    if dad_gift2_amt > dad_prev_amt
+      if dad_pick_amt == 0 or dad_gift2_amt < dad_pick_amt
+        assign dad_pick_amt = dad_gift2_amt
+        assign dad_pick = dad_gift2_amt | append: '~' | append: dad_gift2_label | append: '~gift~2|'
+      endif
+    endif
+    if dad_pick_amt == 0
+      break
+    endif
+    assign dad_tier_str = dad_tier_str | append: dad_pick
+    assign dad_prev_amt = dad_pick_amt
+  endfor
   assign dad_tiers = dad_tier_str | split: '|'
   assign dad_tier_count = dad_tiers | size
 
@@ -126,7 +146,10 @@
         if dad_tier_kind == 'ship'
           assign dad_frag = 'FREE shipping'
         else
-          assign dad_frag = 'a ' | append: dad_tier_label
+          assign dad_frag = dad_tier_label
+          if dad_parts[3] == '1'
+            assign dad_frag = 'a ' | append: dad_tier_label
+          endif
         endif
         if dad_unlocked_text == blank
           assign dad_unlocked_text = dad_frag
@@ -144,6 +167,9 @@
         assign dad_next_amt = dad_seg_hi
         assign dad_next_label = dad_tier_label
         assign dad_next_kind = dad_tier_kind
+        if dad_parts[3] == '1'
+          assign dad_next_label = 'a ' | append: dad_tier_label
+        endif
         break
       endif
       assign dad_seg_lo = dad_seg_hi
@@ -162,14 +188,15 @@
   -%}
   {%- liquid
     comment
-      Picture for the gift checkpoint: the reserved $75-tier variant's image.
+      Picture for each gift checkpoint.
     endcomment
-    assign dad_gift_img = nil
+    assign dad_gift1_img = nil
+    assign dad_gift2_img = all_products['free-gift-swishies'].featured_image
     assign dad_gift_vid = settings.free_gift_variant_id | append: ''
     for v in all_products['free-gift-discovering-my-world-book'].variants
       assign dad_vid = v.id | append: ''
       if dad_vid == dad_gift_vid
-        assign dad_gift_img = v.image
+        assign dad_gift1_img = v.image
       endif
     endfor
   -%}
@@ -177,9 +204,9 @@
     <div class="dad-rw{% if dad_next_amt == 0 %} is-all{% endif %}{% if dad_tier_count == 1 %} is-single{% endif %}" style="--dad-rw-progress: {{ dad_progress }}%;">
       <p class="dad-rw__msg" role="status">
         {%- if dad_next_amt > 0 -%}
-          {%- if dad_hit_count > 0 -%}{{ dad_last_hit_label | replace: 'Free shipping', 'FREE shipping' }} unlocked! Add <em>{{ dad_remaining | money }} more</em> for {% if dad_next_kind == 'ship' %}FREE shipping{% else %}a {{ dad_next_label }}{% endif %}.
+          {%- if dad_hit_count > 0 -%}{{ dad_last_hit_label | replace: 'Free shipping', 'FREE shipping' }} unlocked! Add <em>{{ dad_remaining | money }} more</em> for {% if dad_next_kind == 'ship' %}FREE shipping{% else %}{{ dad_next_label }}{% endif %}.
           {%- elsif dad_next_kind == 'ship' -%}You're <em>{{ dad_remaining | money }} away</em> from FREE shipping!
-          {%- else -%}Add <em>{{ dad_remaining | money }} more</em> for a {{ dad_next_label }}.
+          {%- else -%}Add <em>{{ dad_remaining | money }} more</em> for {{ dad_next_label }}.
           {%- endif -%}
         {%- else -%}
           You unlocked <em>{{ dad_unlocked_text }}!</em>
@@ -192,6 +219,10 @@
             assign dad_parts = tier | split: '~'
             assign dad_node_amt = dad_parts[0] | plus: 0
             assign dad_node_kind = dad_parts[2]
+            assign dad_gift_img = dad_gift1_img
+            if dad_parts[3] == '2'
+              assign dad_gift_img = dad_gift2_img
+            endif
             assign dad_node_pos = forloop.index | times: 100.0 | divided_by: dad_tier_count | round: 2
             assign dad_node_hit = false
             if dad_cart_total >= dad_node_amt
@@ -230,6 +261,7 @@
             if dad_node_kind == 'gift'
               assign dad_node_label = dad_node_label | remove_first: 'FREE ' | remove_first: 'Free ' | remove_first: 'free '
               assign dad_node_label = 'Free ' | append: dad_node_label
+              assign dad_node_label = dad_node_label | replace: 'Art and Activity Book', 'book'
             endif
           -%}
           <span class="dad-rw__label dad-rw__label--{{ dad_node_kind }}{% if forloop.last %} is-last{% endif %}{% if dad_node_hit %} is-on{% endif %}"{% unless forloop.last %} style="left: calc((100% - 27px) * {{ dad_node_pos }} / 100);"{% endunless %}>

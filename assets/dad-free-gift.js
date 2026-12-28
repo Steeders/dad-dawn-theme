@@ -28,7 +28,7 @@
     : [{ prop: '_dad_free_gift', variantId: cfg.variantId, thresholdCents: cfg.thresholdCents }];
 
   const TIERS = rawTiers.filter((t) => t && t.variantId && t.thresholdCents > 0);
-  if (!TIERS.length) return;
+  if (!TIERS.length && !cfg.off) return;
 
   const GIFT_PREFIX = '_dad_free_gift';
   const SECTIONS = ['cart-drawer', 'cart-icon-bubble'];
@@ -79,6 +79,12 @@
     const giftTotal = cart.items.reduce((s, i) => (isGiftLine(i) ? s + i.final_line_price : s), 0);
     const subtotal = cart.total_price - giftTotal;
 
+    // Gifts switched off in theme settings: remove any gift line still in the cart.
+    if (cfg.off) {
+      const left = cart.items.find(isGiftLine);
+      return left ? post('/cart/change.js', { id: left.key, quantity: 0 }) : false;
+    }
+
     for (const tier of TIERS) {
       const lines = linesFor(cart, tier.prop);
       const qualifies = subtotal >= tier.thresholdCents;
@@ -123,7 +129,7 @@
     let acted = false;
     try {
       // Each tier needs at most an add plus a clamp; the cap is a runaway guard.
-      const maxSteps = TIERS.length * 2 + 2;
+      const maxSteps = TIERS.length * 2 + 3;
       for (let i = 0; i < maxSteps; i += 1) {
         const result = await step();
         if (!result) break;

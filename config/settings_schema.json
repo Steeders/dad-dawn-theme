@@ -1442,6 +1442,13 @@
         "default": 60
       },
       {
+        "type": "checkbox",
+        "id": "free_gifts_on",
+        "label": "Free gifts are on",
+        "info": "One switch for the whole site: the cart gifts, the cart rewards bar, and any announcement or collection callout marked 'Only show while free gifts are on'. The welcome emails and texts are switched separately.",
+        "default": true
+      },
+      {
         "type": "number",
         "id": "free_gift_threshold",
         "label": "Free gift threshold",

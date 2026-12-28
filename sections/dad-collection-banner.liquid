@@ -11,6 +11,9 @@
   if section.settings.show_callout and section.settings.callout_text != blank
     assign show_callout = true
   endif
+  if section.settings.callout_gifts_only and settings.free_gifts_on == false
+    assign show_callout = false
+  endif
 -%}
 
 <div class="collection-hero dad-collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %}{% if show_callout %} dad-collection-hero--callout{% endif %} color-{{ section.settings.color_scheme }} gradient">
@@ -127,6 +130,7 @@
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Callout" },
     { "type": "checkbox", "id": "show_callout", "default": false, "label": "Show callout" },
+    { "type": "checkbox", "id": "callout_gifts_only", "default": false, "label": "Only show while free gifts are on" },
     { "type": "text", "id": "callout_eyebrow", "label": "Eyebrow", "default": "Black Friday Sale" },
     { "type": "text", "id": "callout_text", "label": "Message", "default": "20% off sitewide. No code needed." },
     { "type": "url", "id": "callout_link", "label": "Link" },

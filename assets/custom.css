@@ -4629,15 +4629,12 @@ video.dad-vg-lightbox__media { width: 100%; }
 .dad-rw__fill {
   display: block; height: 100%; width: var(--dad-rw-progress, 0%); box-sizing: border-box; border-radius: 999px;
   border: 2px solid var(--rw-red);
-  background: repeating-linear-gradient(-45deg, var(--rw-red) 0 7px, #fff 7px 14px);
-  background-size: 19.8px 19.8px; animation: dad-rw-cane .9s linear infinite;
+  background: var(--rw-red); transition: width .4s ease;
 }
 .dad-rw.is-all .dad-rw__fill {
   border-color: var(--rw-green);
-  background: repeating-linear-gradient(-45deg, var(--rw-green) 0 7px, #fff 7px 14px);
-  background-size: 19.8px 19.8px;
+  background: var(--rw-green);
 }
-@keyframes dad-rw-cane { to { background-position: 19.8px 0; } }
 .dad-rw__node {
   position: absolute; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; top: 10px; margin-left: -17px;
@@ -4660,7 +4657,7 @@ video.dad-vg-lightbox__media { width: 100%; }
 .dad-rw__label.is-last { right: 0; transform: none; text-align: right; }
 .dad-rw__label--ship.is-on b { color: var(--rw-red); }
 .dad-rw__label--gift.is-on b { color: #1b7a3a; }
-@media (prefers-reduced-motion: reduce) { .dad-rw__fill { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dad-rw__fill { transition: none; } }
 
 /* Cart page variant: sits above the line-item table inside the page
    width, so drop the drawer's edge-to-edge padding + rule */

@@ -12,32 +12,32 @@
     "dad_hero": {
       "type": "dad-hero",
       "settings": {
-        "media_type": "video",
-        "image": "shopify://shop_images/dotart-hero-fall-leaf-rubbing-2026-11.jpg",
+        "media_type": "image",
+        "image": "shopify://shop_images/do-a-dot-dot-markers-kids-at-table-with-activity-pages.webp",
         "image_focus": "auto",
         "min_height_desktop": 720,
         "min_height_mobile": 480,
-        "desktop_layout": "corner",
+        "desktop_layout": "split",
         "mobile_layout": "stack",
         "mobile_image_ratio": "5 / 4",
         "mobile_text_colors": "brand",
-        "color_eyebrow": "#D90808",
-        "color_heading": "#ffffff",
-        "color_script": "#FFD241",
-        "color_lede": "#ffffff",
-        "color_btn1_bg": "#D90808",
-        "color_btn1_text": "#ffffff",
-        "color_btn2_bg": "#ffffff",
-        "color_btn2_text": "#1B4D2E",
-        "card_bg_opacity": 24,
-        "card_position": "flex-end",
-        "eyebrow": "holiday gifts",
-        "heading": "free gifts with your order",
-        "script_accent": "added to your cart",
-        "lede": "",
-        "btn1_label": "shop gifts",
+        "color_eyebrow": "",
+        "color_heading": "",
+        "color_script": "",
+        "color_lede": "",
+        "color_btn1_bg": "",
+        "color_btn1_text": "",
+        "color_btn2_bg": "",
+        "color_btn2_text": "",
+        "card_bg_opacity": 88,
+        "card_position": "center",
+        "eyebrow": "the whole craft closet",
+        "heading": "Made for little hands. Loved by",
+        "script_accent": "big imaginations.",
+        "lede": "Dot markers, watercolors and crayons for every kind of little artist.",
+        "btn1_label": "shop all",
         "btn1_link": "shopify://collections/all",
-        "btn2_label": "Shop best sellers",
+        "btn2_label": "shop best sellers",
         "btn2_link": "shopify://collections/best-sellers",
         "video": "shopify://files/videos/dotart-hero-holiday-crafts-v7-2026-11.mp4"
       }
@@ -115,7 +115,7 @@
           "type": "tile",
           "settings": {
             "collection": "dot-markers-2",
-            "image": "shopify://shop_images/holiday-tile-dot-markers-kelly.webp",
+            "image": "shopify://shop_images/do-a-dot-dot-markers-rainbow-fish-dot-art.webp",
             "heading": "Dot Markers",
             "subtext": "",
             "link": ""
@@ -125,7 +125,7 @@
           "type": "tile",
           "settings": {
             "collection": "watercolor-collection",
-            "image": "shopify://shop_images/holiday-tile-watercolors.webp",
+            "image": "shopify://shop_images/do-a-dot-whirl-of-color-swishies-painting-heart.webp",
             "heading": "Watercolors",
             "subtext": "",
             "link": ""
@@ -146,7 +146,7 @@
           "type": "tile",
           "settings": {
             "collection": "crayons-coloring",
-            "image": "shopify://shop_images/holiday-tile-crayons-v2.webp",
+            "image": "shopify://shop_images/do-a-dot-beeswax-triangle-crayon-coloring-stars.webp",
             "heading": "Crayons",
             "subtext": "",
             "link": ""
@@ -167,7 +167,7 @@
           "type": "tile",
           "settings": {
             "collection": "creative-activity-books-2",
-            "image": "shopify://shop_images/holiday-tile-activities-kelly.webp",
+            "image": "shopify://shop_images/do-a-dot-dot-markers-activity-book-page-smiling.webp",
             "heading": "Activities",
             "subtext": "",
             "link": ""
@@ -332,7 +332,7 @@
         "btn1_link": "shopify://products/do-a-dot-art-dot-markers",
         "btn2_label": "",
         "btn2_link": "",
-        "image": "shopify://shop_images/holiday-spotlight-dot-marker.webp",
+        "image": "shopify://shop_images/DoaDot-DotMarkerEdits-21.webp",
         "badge_text": "best seller!",
         "panel_color": "#ec1b2a",
         "image_position": "right",
@@ -366,7 +366,7 @@
             "collection": "dot-markers-2",
             "link": "",
             "cta_label": "shop dot markers",
-            "image": "shopify://shop_images/holiday-shop-by-craft-dot-markers-kelly.webp",
+            "image": "shopify://shop_images/DoaDot-DotMarkerEdits-18.jpg",
             "bg_color": "#e9f6fd"
           }
         },

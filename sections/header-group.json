@@ -17,8 +17,9 @@
         "announcement_t6UiGF": {
           "type": "announcement",
           "settings": {
-            "text": "🎁 Free Art and Activity Book on orders over $60. Free Swishies over $100. 🎁",
-            "link": "shopify://collections/all"
+            "text": "Free Art and Activity Book on orders over $60. Free Swishies over $100.",
+            "link": "shopify://collections/all",
+            "gifts_only": true
           }
         },
         "announcement_ML8GYN": {
@@ -47,7 +48,7 @@
         "change_slides_speed": 5,
         "color_scheme": "scheme-4",
         "custom_text_color": "#FFFFFF",
-        "custom_background_color": "#1B4D2E",
+        "custom_background_color": "#2F56A5",
         "show_line_separator": true,
         "show_social": false,
         "enable_country_selector": false,
@@ -57,7 +58,7 @@
     "main-header": {
       "type": "dad-header",
       "settings": {
-        "logo": "shopify://shop_images/dotart-logo-holiday-2026.png",
+        "logo": "shopify://shop_images/logo-da.png",
         "menu": "dad-main",
         "mega_item": "Shop All",
         "featured_group": "Featured",
